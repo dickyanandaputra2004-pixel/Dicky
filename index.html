@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Pupuk</title>
+</head>
+<body>
+
+<h2>Aplikasi Perhitungan Pupuk</h2>
+<p>Silakan isi input melalui pop-up yang muncul</p>
+
+<script>
+// Nama: Dicky
+// NIM: XXXXX
+
+// Input dari user
+let luasLahan = prompt("Masukkan luas lahan (hektar):");
+let jenisTanaman = prompt("Masukkan jenis tanaman (padi/jagung/kedelai):");
+
+// Ubah ke angka
+luasLahan = parseFloat(luasLahan);
+
+// Variabel
+let kebutuhanPerHektar;
+let totalPupuk;
+
+// Validasi jenis tanaman
+if (jenisTanaman === "padi") {
+    kebutuhanPerHektar = 50;
+} else if (jenisTanaman === "jagung") {
+    kebutuhanPerHektar = 40;
+} else if (jenisTanaman === "kedelai") {
+    kebutuhanPerHektar = 30;
+} else {
+    alert("Jenis tanaman tidak dikenali!");
+}
+
+// Jika valid, lakukan perhitungan
+if (kebutuhanPerHektar !== undefined) {
+
+    totalPupuk = luasLahan * kebutuhanPerHektar;
+
+    // Tampilkan hasil
+    alert("Total kebutuhan pupuk: " + totalPupuk + " kg");
+
+    // Kategori
+    if (totalPupuk > 100) {
+        alert("Kebutuhan pupuk Anda tinggi, pastikan stok cukup.");
+    } else if (totalPupuk >= 50 && totalPupuk <= 100) {
+        alert("Kebutuhan pupuk Anda sedang.");
+    } else {
+        alert("Kebutuhan pupuk Anda rendah.");
+    }
+}
+</script>
+
+</body>
+</html>
